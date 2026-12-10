@@ -1,0 +1,74 @@
+/* Custom Brand Styles & Utilities - Alfatih Software */
+body {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    background-color: #0B0F17;
+    color: #F3F4F6;
+    overflow-x: hidden;
+}
+
+.bg-brandDark { background-color: #0B0F17; }
+.bg-brandCard { background-color: #131B29; }
+.bg-brandAccent { background-color: #3B82F6; }
+.bg-brandTeal { background-color: #14B8A6; }
+.text-brandAccent { color: #3B82F6; }
+.text-brandTeal { color: #14B8A6; }
+.text-brandPurple { color: #8B5CF6; }
+.border-brandAccent { border-color: #3B82F6; }
+.font-arabic { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+.font-brandTitle { font-family: 'Amiri', serif; }
+.font-english { font-family: 'Montserrat', sans-serif; }
+
+/* Glassmorphism Navigation */
+.nav-glass {
+    background: rgba(11, 15, 23, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Hero & Section Glow Effects */
+.glow-bg {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    filter: blur(130px);
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.glow-blue { background: #3B82F6; }
+.glow-teal { background: #14B8A6; }
+.glow-purple { background: #8B5CF6; }
+
+/* Premium Brand Glow */
+.brand-glow {
+    box-shadow: 0 0 35px rgba(59, 130, 246, 0.35);
+}
+
+/* Card Hover Effects */
+.service-card {
+    background: #131B29;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(59, 130, 246, 0.4);
+    box-shadow: 0 12px 35px -10px rgba(59, 130, 246, 0.3);
+}
+
+/* Form Input Styles */
+.custom-input {
+    background: rgba(19, 27, 41, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-input:focus {
+    outline: none;
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
