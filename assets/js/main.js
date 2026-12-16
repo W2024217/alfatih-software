@@ -24,9 +24,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const releasesLoading = document.getElementById('releasesLoading');
     const releasesError = document.getElementById('releasesError');
     const releasesEmpty = document.getElementById('releasesEmpty');
-    const releaseCacheKey = 'alfatih.github-releases.v1';
+    const releaseCacheKey = 'alfatih.github-releases.v2';
     const releaseCacheDuration = 15 * 60 * 1000;
     const releaseApiUrl = 'https://api.github.com/repos/W2024217/alfatih-releases/releases';
+    const allowedDownloadPrefix = '/W2024217/alfatih-releases/releases/download/';
 
     if (releasesList && releasesLoading && releasesError && releasesEmpty) {
         const createElement = (tagName, className, text) => {
@@ -54,6 +55,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const extractSha256 = (releaseBody) => {
             const match = String(releaseBody || '').match(/sha-?256\s*[:=]?\s*([a-f\d]{64})/i);
             return match ? match[1] : '';
+        };
+
+        const isTrustedReleaseDownloadUrl = (rawUrl) => {
+            try {
+                const parsedUrl = new URL(rawUrl);
+                return (
+                    parsedUrl.protocol === 'https:' &&
+                    parsedUrl.hostname === 'github.com' &&
+                    parsedUrl.pathname.startsWith(allowedDownloadPrefix)
+                );
+            } catch {
+                return false;
+            }
         };
 
         const createReleaseCard = (release) => {
@@ -111,19 +125,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 );
                 item.append(fileInfo);
 
-                try {
-                    const downloadUrl = new URL(asset.browser_download_url);
-                    if (downloadUrl.protocol === 'https:') {
-                        const downloadLink = createElement('a', 'inline-flex items-center justify-center gap-2 shrink-0 bg-brandAccent hover:bg-blue-500 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors', 'تحميل الملف');
-                        downloadLink.href = downloadUrl.href;
-                        downloadLink.target = '_blank';
-                        downloadLink.rel = 'noopener noreferrer';
-                        item.append(downloadLink);
-                    } else {
-                        item.append(createElement('span', 'text-xs text-slate-500', 'رابط التنزيل غير آمن'));
-                    }
-                } catch {
-                    item.append(createElement('span', 'text-xs text-slate-500', 'رابط التنزيل غير متاح'));
+                if (isTrustedReleaseDownloadUrl(asset.browser_download_url)) {
+                    const safeUrl = new URL(asset.browser_download_url).href;
+                    const downloadLink = createElement('a', 'inline-flex items-center justify-center gap-2 shrink-0 bg-brandAccent hover:bg-blue-500 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors', 'تحميل الملف');
+                    downloadLink.href = safeUrl;
+                    downloadLink.target = '_blank';
+                    downloadLink.rel = 'noopener noreferrer';
+                    item.append(downloadLink);
+                } else {
+                    item.append(createElement('span', 'text-xs text-slate-500', 'رابط التنزيل غير متاح أو غير موثوق'));
                 }
                 assetsList.append(item);
             });
